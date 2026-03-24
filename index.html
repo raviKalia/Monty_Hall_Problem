@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monty Hall Problem</title>
+</head>
+<body>
+    <h2>Monty Hall Problem</h2>
+    <script>
+        let totalRuns = 10000;
+        let switchCounter = 0;
+        let stayCounter = 0;
+
+        for (let i = 0; i < totalRuns; i++) {
+        // Simulating the Monty Hall problem
+        // Randomly place the car behind one of the three doors
+        var car=Math.ceil(Math.random() * 3);
+        document.write("<h1>The car is behind door number " + car + "</h1>");
+        
+    // Simulate the player's initial choice
+    var playerChoice=Math.ceil(Math.random() * 3); 
+    document.write("<h1>Your initial choice was door number " + playerChoice + "</h1>");
+
+    // Simulate Host opening a door that has a goat
+    var remove;
+    do {
+       remove=Math.ceil(Math.random() * 3);
+    }while(remove === car || remove === playerChoice);
+
+    document.write("<h1>Host removes door number " + remove + "</h1>");
+
+
+    // Simulate the player's decision to switch or stay
+    let switchChoice;
+    
+    if (playerChoice === car) {
+        
+        switchChoice = "stay";
+    } 
+    
+    else{
+        switchChoice = "switch";
+        do{
+            
+            switchchoice = Math.ceil(Math.random() * 3);
+        }
+        while (switchChoice === playerChoice || switchChoice === remove);
+    }
+    document.write("<h1>Player decides to " + switchChoice + "</h1>");
+    
+    // Determine if the player wins or loses
+    
+        if (switchChoice === "switch") {
+            if (switchChoice === car) {
+                document.write("<h1 style='color: green;'>You win the car by switching!</h1>");
+            } else {
+                document.write("<h1 style='color: red;'>You lose by switching. The car was behind door number " + car + "</h1>");
+            }
+            switchCounter++;
+        } else {
+            if (playerChoice === car) {
+                document.write("<h1 style='color: green;'>You win the car by staying!</h1>");
+            } else {
+                document.write("<h1 style='color: red;'>You lose by staying. The car was behind door number " + car + "</h1>");
+            }
+            stayCounter++;
+        }
+        document.write("<h1>Switch wins: " + switchCounter + " out of " + totalRuns + " (" + ((switchCounter / totalRuns) * 100).toFixed(2) + "%)</h1>");
+        document.write("<h1>Stay wins: " + stayCounter + " out of " + totalRuns + " (" + ((stayCounter / totalRuns) * 100).toFixed(2) + "%)</h1>");
+        
+    }
+    </script>
+</body>
+</html>
